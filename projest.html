@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Complaint Management Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="navbar">
+    <span class="logo">Complaint Management Portal</span>
+    <div class="links">
+      <a href="#home">Home</a>
+      <a href="#new">New Complaint</a>
+      <a href="#track">Check Status</a>
+      <a href="#track">Admin Login</a>
+    </div>
+  </div>
+
+  <div id="home" class="welcome-box">
+    <h1>Welcome to the Complaint Management Portal</h1>
+    <p>Submit, track, and resolve your grievances easily</p>
+  </div>
+
+  <div class="steps">
+    <div class="card blue-top">
+      <h3>1. Register</h3>
+      <p>Create an account to start.</p>
+    </div>
+    <div class="card blue-top">
+      <h3>2. Submit</h3>
+      <p>Fill out the complaint form.</p>
+    </div>
+    <div class="card">
+      <h3>3. Track</h3>
+      <p>Monitor your complaint status.</p>
+    </div>
+  </div>
+
+  <div class="main-area">
+    <div class="left-box">
+      <h2>Simple Registration</h2>
+      <form>
+        <input type="text" id="n" placeholder="Username">
+        <input type="email" id="e" placeholder="Email">
+        <input type="password" id="p" placeholder="Password">
+        <button type="button" onclick="register()">Register Now</button>
+      </form>
+    </div>
+
+    <div id="track" class="right-box">
+      <h2>Track Your Complaint Status</h2>
+      <form class="search-form" onsubmit="return false;">
+        <input type="text" id="search" placeholder="Enter ID (e.g. 001, 002, 003)">
+        <button type="button" onclick="find()">Search</button>
+      </form>
+      <p id="statusout"></p>
+
+      <table id="mytable">
+        <tr>
+          <th>Complaint ID</th>
+          <th>Category</th>
+          <th>Department</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+        <tr>
+          <td>001</td>
+          <td>Water Leakage</td>
+          <td>Water Dept</td>
+          <td><span id="s1" class="badge-yellow">In Progress</span></td>
+          <td id="b1"><button type="button" class="small-btn" onclick="solve1()">Resolve</button></td>
+        </tr>
+        <tr>
+          <td>002</td>
+          <td>Street Light</td>
+          <td>Electricity</td>
+          <td><span id="s2" class="badge-green">Resolved</span></td>
+          <td>Done</td>
+        </tr>
+        <tr>
+          <td>003</td>
+          <td>Cleanliness</td>
+          <td>Sanitation</td>
+          <td><span id="s3" class="badge-green">Resolved</span></td>
+          <td>Done</td>
+        </tr>
+        <tr id="row4" style="display: none;">
+          <td id="newid"></td>
+          <td id="newcat"></td>
+          <td id="newdept"></td>
+          <td><span id="newstatus"></span></td>
+          <td id="newbtn"></td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <div id="new" class="complaint-box">
+    <h2>Submit a New Complaint</h2>
+    <form>
+      <label>Category / Problem:</label>
+      <input type="text" id="t" placeholder="Enter complaint category (e.g. Wi-Fi, Water, Electricity)">
+
+      <label>Department:</label>
+      <input type="text" id="d" placeholder="Enter department (e.g. Water Dept, IT, Electricity)">
+
+      <label>Description:</label>
+      <input type="text" id="desc" placeholder="Write problem details">
+
+      <label>Upload Proof / Photo:</label>
+      <input type="file">
+
+      <button type="button" onclick="submitComp()">Submit Complaint</button>
+    </form>
+    <p id="showid"></p>
+  </div>
+
+  <div class="footer">
+    <p>Made by Vinayak Soni | CSE 1st Year (2026)</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
